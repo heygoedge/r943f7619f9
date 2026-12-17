@@ -103,6 +103,18 @@
         padding: 0 10px;
       }
     }
+    #replay {
+      font-size: 14px;
+      padding: 0 6px;
+      gap: 4px;
+      color: #314968;
+    }
+    @media (max-width: 355px) {
+      #replay {
+        font-size: 13px;
+        padding: 0 2px;
+      }
+    }
   </style>
   <body class="pending">
     <div id="ridge"></div>
@@ -110,7 +122,12 @@
       <button id="back" aria-label="返回">
         <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></svg>
       </button>
-      <strong>雪日纪念卡</strong>
+      <button id="replay">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6" />
+          <path fill="currentColor" stroke="none" d="M10 8v8l6-4Z" /></svg
+        >重播开卡
+      </button>
       <div class="tools">
         <button id="tune" aria-label="调节效果" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24">
@@ -236,6 +253,10 @@
       </form>
     </dialog>
     <script>
+      document.getElementById("replay").onclick = () => {
+        if (parent === window) location.href = "./#unlock";
+        else parent.postMessage("heygo-replay", location.origin);
+      };
       document.getElementById("back").onclick = () => {
         if (parent === window) location.href = "./";
         else parent.postMessage("heygo-back", location.origin);

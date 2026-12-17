@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s),
   detail = $("#detail"),
   frame = $("iframe"),
   tab = $(".tabbar");
-const pages = ["profile", "home", "report", "card"];
+const pages = ["profile", "home", "report", "card", "unlock"];
 let current = "",
   seen = false,
   previous = "profile";
@@ -20,10 +20,10 @@ const rows = (items) =>
     )
     .join("");
 function snowCard(report = false) {
-  return `<button class="snow" data-to="card" aria-label="${report ? "查看新解锁的雪卡" : "我的雪卡"}，蓝天雪脊">
+  return `<button class="snow" data-to="${!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "unlock" : "card"}" aria-label="${report ? "查看新解锁的雪卡" : "我的雪卡"}，蓝天雪脊">
  <span class="copy"><span class="tag">${diamond}${report ? "新解锁的雪卡" : "我的雪卡"}${!seen && !report ? "<i></i>" : ""}</span>
  <strong>蓝天雪脊</strong><span class="subline">${report ? "单日滑行 10 趟" : "高山系列 · No.002"}</span>
- <span class="open">${report && !seen ? "打开雪卡" : "查看雪卡"}${arrow}</span></span>
+ <span class="open">${!seen ? "打开雪卡" : "查看雪卡"}${arrow}</span></span>
  <span class="fan"><img class="rear" src="demo/reverse.webp" alt=""><img class="face" src="assets/preview.webp" alt="Jason 单板滑雪闪卡"><span class="shine"></span></span>
  </button>`;
 }
@@ -97,28 +97,91 @@ function panel(name) {
  <button class="primary" data-to="report">查看雪日报告</button></div></section></div>`;
   $(".panel-heading button").focus({ preventScroll: true });
 }
+const movie = $("#movie"),
+  cinema = $("#premiere"),
+  sound = $("#sound"),
+  play = $("#startFilm");
+let wantSound = true,
+  run = 0;
+function adjustSound(on) {
+  movie.muted = !on;
+  sound.setAttribute("aria-label", on ? "关闭声音" : "打开声音");
+  sound.innerHTML =
+    '<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/>' +
+    (on
+      ? '<path d="M16 8q4 4 0 8m3-11q7 7 0 14"/>'
+      : '<path d="m16 9 6 6m0-6-6 6"/>') +
+    "</svg>";
+}
+async function startMovie(soundOn) {
+  const seq = ++run;
+  play.hidden = true;
+  movie.currentTime = 0;
+  adjustSound(soundOn);
+  try {
+    await movie.play();
+  } catch {
+    if (seq !== run) return;
+    adjustSound(false);
+    try {
+      await movie.play();
+    } catch {
+      if (seq === run) play.hidden = false;
+    }
+  }
+}
+function finishMovie() {
+  if (current !== "unlock") return;
+  history.replaceState(history.state, "", "#card");
+  route();
+}
+movie.addEventListener("ended", finishMovie);
+movie.addEventListener("error", finishMovie);
+$("#skip").onclick = finishMovie;
+sound.onclick = () => {
+  wantSound = movie.muted;
+  adjustSound(wantSound);
+  if (movie.paused) movie.play().catch(() => (play.hidden = false));
+};
+play.onclick = () => startMovie(wantSound);
+function mountCard() {
+  if (!frame.hasAttribute("src")) {
+    frame.remove();
+    frame.src = "card.html?v=5";
+    detail.appendChild(frame);
+  }
+}
 function route() {
   const hash = location.hash.slice(1),
     next = pages.includes(hash) ? hash : "profile";
   overlay.innerHTML = "";
   if (current === "card" && next !== "card")
     frame.contentWindow?.postMessage("pause-card", location.origin);
-  if (next === "card") {
-    if (current && current !== "card") previous = current;
+  if (current === "unlock" && next !== "unlock") {
+    run++;
+    movie.pause();
+  }
+  const isFilm = next === "unlock",
+    isCard = next === "card";
+  cinema.hidden = !isFilm;
+  detail.hidden = !isCard;
+  screenEl.inert = isFilm || isCard;
+  tab.hidden = isFilm || isCard || next === "report";
+  const from = current;
+  current = next;
+  if (isCard || isFilm) {
+    if (from && from !== "card" && from !== "unlock") previous = from;
     seen = true;
-    if (!frame.hasAttribute("src")) {
-      frame.remove();
-      frame.src = "card.html";
-      detail.appendChild(frame);
-    } else frame.contentWindow.postMessage("open-card", location.origin);
+    if (isFilm) {
+      movie.poster = "demo/unlock.jpg";
+      startMovie(wantSound && navigator.userActivation?.isActive);
+      mountCard();
+    } else if (!frame.hasAttribute("src")) mountCard();
+    else frame.contentWindow.postMessage("open-card", location.origin);
   } else {
     screenEl.innerHTML = { profile, home, report }[next]();
     screenEl.scrollTop = 0;
   }
-  current = next;
-  detail.hidden = next !== "card";
-  screenEl.inert = !detail.hidden;
-  tab.hidden = next === "report" || next === "card";
   $("#device").dataset.screen = next;
   document
     .querySelectorAll("[data-to]")
@@ -132,18 +195,26 @@ function route() {
 function go(name) {
   overlay.innerHTML = "";
   if (name === "go") return panel("Go");
+  if (name === "unlock" && current === "unlock") {
+    startMovie(wantSound);
+    return;
+  }
   if (name === current) {
     screenEl.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
-  if (name === "report" && current !== "card") {
+  if (current === "card" || current === "unlock") {
+    history.replaceState(
+      name === "unlock" || name === "card" ? history.state : null,
+      "",
+      "#" + name,
+    );
+    route();
+  } else if (name === "report") {
     history.pushState({ reportFrom: current }, "", "#report");
     route();
-  } else if (name === "card") {
-    history.pushState({ origin: current }, "", "#card");
-    route();
-  } else if (current === "card") {
-    history.replaceState(null, "", "#" + name);
+  } else if (name === "card" || name === "unlock") {
+    history.pushState({ origin: current }, "", "#" + name);
     route();
   } else location.hash = name;
 }
@@ -152,6 +223,12 @@ function back() {
   else go(previous);
 }
 window.addEventListener("message", (e) => {
+  if (
+    e.origin === location.origin &&
+    e.source === frame.contentWindow &&
+    e.data === "heygo-replay"
+  )
+    go("unlock");
   if (
     e.origin === location.origin &&
     e.source === frame.contentWindow &&
@@ -172,7 +249,8 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    if (current === "card") back();
+    if (current === "unlock") finishMovie();
+    else if (current === "card") back();
     else overlay.innerHTML = "";
   }
 });

@@ -17,7 +17,7 @@
       content="https://heygoedge.github.io/r943f7619f9/assets/preview.webp"
     />
     <link rel="stylesheet" href="demo/base.css" />
-    <link rel="stylesheet" href="demo/demo.css" />
+    <link rel="stylesheet" href="demo/demo.css?v=5" />
     <link rel="preload" as="image" href="assets/preview.webp" />
   </head>
   <body>
@@ -32,11 +32,14 @@
           <button data-to="report">
             <em>01</em>雪日报告<span>解锁雪卡</span>
           </button>
+          <button data-to="unlock">
+            <em>02</em>开卡动画<span>播放 6.8 秒</span>
+          </button>
           <button data-to="profile">
-            <em>02</em>我的<span>查看收藏</span>
+            <em>03</em>我的<span>查看收藏</span>
           </button>
           <button data-to="card">
-            <em>03</em>雪卡详情<span>翻面与保存</span>
+            <em>04</em>雪卡详情<span>翻面与保存</span>
           </button>
         </div>
         <div class="demo-note">示例数据 · 本次演示不会写入账户</div>
@@ -139,10 +142,26 @@
               allow="accelerometer; gyroscope"
             ></iframe>
           </section>
+          <section id="premiere" hidden aria-label="获得蓝天雪脊纪念卡">
+            <video
+              id="movie"
+              preload="none"
+              playsinline
+              webkit-playsinline
+              disablepictureinpicture
+              src="demo/unlock.mp4"
+              aria-label="完成单日十趟，蓝天雪脊雪卡翻转解锁"
+            ></video>
+            <div class="movie-bar">
+              <button id="sound" aria-label="打开声音"></button
+              ><button id="skip">跳过</button>
+            </div>
+            <button hidden id="startFilm">播放开卡动画</button>
+          </section>
           <div class="homebar"></div>
         </main>
       </div>
     </div>
-    <script src="demo/demo.js"></script>
+    <script src="demo/demo.js?v=5"></script>
   </body>
 </html>
