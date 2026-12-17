@@ -23,12 +23,11 @@
     ]
   },
   "rarity": "MYTHIC",
-  "font": "/System/Library/Fonts/Supplemental/Baskerville.ttc",
   "assets": {
-    "subject": "./assets/subject.png",
-    "background": "./assets/background.png",
-    "text": "./assets/text.png",
-    "lineart": "./assets/lineart.png",
+    "subject": "./assets/subject.webp",
+    "background": "./assets/background.webp",
+    "text": "./assets/text.webp",
+    "lineart": "./assets/lineart.webp",
     "model": "./assets/card.glb"
   }
 }
