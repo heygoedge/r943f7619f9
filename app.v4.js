@@ -286,7 +286,8 @@ async function init() {
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.toneMappingExposure = 1;
   stage.append(renderer.domElement);
-  const loader = new THREE.TextureLoader();
+  // Use the same request mode as the same-origin image preloads and CSS background.
+  const loader = new THREE.TextureLoader().setCrossOrigin(undefined);
   const names = ["subject", "background", "text", "lineart"];
   const [gltf, ...textures] = await Promise.all([
     loader3d.loadAsync(config.assets.model),
