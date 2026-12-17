@@ -1,0 +1,34 @@
+{
+  "mode": "holographic",
+  "title": "Jason",
+  "subtitle": "MYTHIC",
+  "technique": "Snowboard",
+  "tagline": "BLUE SKY • SNOW RIDGE",
+  "edition": "No.002",
+  "collection": "ALPINE COLLECTION",
+  "description": "Jason climbs a sunlit ridge carrying a black snowboard painted with curling gold waves.",
+  "parameters": {
+    "subjectScale": 1.32,
+    "subjectDepth": 0.36,
+    "backgroundDepth": -0.22,
+    "foil": 1.0,
+    "particles": 1.0,
+    "glow": 0.85
+  },
+  "safeArea": {
+    "scale": 1.12,
+    "offset": [
+      -0.06,
+      -0.06
+    ]
+  },
+  "rarity": "MYTHIC",
+  "font": "/System/Library/Fonts/Supplemental/Baskerville.ttc",
+  "assets": {
+    "subject": "./assets/subject.png",
+    "background": "./assets/background.png",
+    "text": "./assets/text.png",
+    "lineart": "./assets/lineart.png",
+    "model": "./assets/card.glb"
+  }
+}
