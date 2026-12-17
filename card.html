@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#f5f9fd" />
+  <title>Jason · Alpine Collection 002 — Holo Card Studio</title>
+  <meta
+    name="description"
+    content="Jason 的单板滑雪闪卡。转动卡片看金色浪纹，翻面记录你的滑雪时刻。"
+  />
+  <meta property="og:title" content="Jason · Alpine Collection № 002" />
+  <meta
+    property="og:description"
+    content="拖动看金色浪纹，翻面记录你的滑雪时刻。"
+  />
+  <meta
+    property="og:image"
+    content="https://heygoedge.github.io/r943f7619f9/assets/preview.webp"
+  />
+  <link
+    rel="preload"
+    as="image"
+    href="./assets/preview.webp"
+    fetchpriority="high"
+  />
+  <link rel="stylesheet" href="./style.v4.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.min.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <link
+    rel="modulepreload"
+    href="./node_modules/three/build/three.module.min.js"
+  />
+  <link
+    rel="modulepreload"
+    href="./node_modules/three/build/three.core.min.js"
+  />
+  <link
+    rel="modulepreload"
+    href="./node_modules/three/examples/jsm/loaders/GLTFLoader.js"
+  />
+  <link rel="preload" as="image" href="./assets/subject.webp" />
+  <link rel="preload" as="image" href="./assets/background.webp" />
+  <link rel="preload" as="image" href="./assets/text.webp" />
+  <link rel="preload" as="image" href="./assets/lineart.webp" />
+
+  <style>
+    header {
+      padding: 6px 16px;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    header strong {
+      font-size: 17px;
+      font-weight: 650;
+      color: #1b2631;
+    }
+    header .tools {
+      margin-left: auto;
+    }
+    #back {
+      padding: 0;
+      width: 44px;
+      box-shadow: 0 4px 10px #203b5811;
+      background: #ffffffcc;
+      border: 1px solid #fff;
+    }
+    #back svg {
+      height: 22px;
+      width: 22px;
+    }
+    #save {
+      background: #202b35;
+    }
+    .series {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      margin-top: clamp(6px, 2vh, 16px);
+    }
+    footer {
+      padding-bottom: 20px;
+    }
+    #tune span {
+      display: none;
+    }
+    @media (max-width: 365px) {
+      header {
+        padding: 4px 8px;
+        gap: 4px;
+      }
+      header strong {
+        font-size: 15px;
+      }
+      #save {
+        padding: 0 10px;
+      }
+    }
+  </style>
+  <body class="pending">
+    <div id="ridge"></div>
+    <header>
+      <button id="back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></svg>
+      </button>
+      <strong>雪日纪念卡</strong>
+      <div class="tools">
+        <button id="tune" aria-label="调节效果" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h8m5 0h5M3 17h3m5 0h10" />
+            <circle cx="13.5" cy="7" r="2.5" />
+            <circle cx="8.5" cy="17" r="2.5" /></svg
+          ><span>调节</span>
+        </button>
+        <button id="save">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          >保存卡片
+        </button>
+      </div>
+    </header>
+    <main aria-label="Jason 单板滑雪收藏卡">
+      <div class="series">蓝天雪脊 <i></i><b>№ 002</b></div>
+      <div
+        id="stage"
+        tabindex="0"
+        role="group"
+        aria-label="Jason 单板滑雪闪卡。方向键转动，F 翻面，R 回正。"
+      >
+        <div id="loading" role="status">
+          <img
+            alt="Jason 单板滑雪卡"
+            src="./assets/preview.webp"
+            fetchpriority="high"
+          /><span>正在载入闪光效果…</span>
+        </div>
+      </div>
+      <div class="hint" id="gesture">
+        <svg viewBox="0 0 24 24">
+          <path d="m5 8-4 4 4 4m14-8 4 4-4 4M1 12h22" /></svg
+        ><span id="hint">拖动看闪光，轻点翻面</span>
+      </div>
+      <button id="edit" hidden>
+        <svg viewBox="0 0 24 24">
+          <path d="M4 20l4-1L21 6l-3-3L5 16zm11-14 3 3M12 20h9" /></svg
+        ><span>编辑滑雪记录</span>
+      </button>
+    </main>
+    <footer>
+      <nav aria-label="卡片操作">
+        <button id="flip">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M6 8V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v4M6 16v4a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4M4 10q-7 5 8 5 15 0 8-5m-8 2-3 3 3 3"
+            /></svg
+          ><span>翻面</span>
+        </button>
+        <button id="auto" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path id="play" d="M6 4v16l13-8Z" /></svg
+          ><span>自动</span>
+        </button>
+        <button id="gyro" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24">
+            <rect
+              x="6.5"
+              y="3"
+              width="11"
+              height="18"
+              rx="2"
+              transform="rotate(22 12 12)"
+            />
+            <path d="M3 10V5h4m14 9v5h-4" /></svg
+          >感应
+        </button>
+        <button id="reset">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6" /></svg
+          >回正
+        </button>
+      </nav>
+    </footer>
+    <dialog id="settings" aria-label="调节效果">
+      <div class="panelhead">
+        <strong>调节效果</strong><button id="defaults">恢复默认</button
+        ><button id="close">完成</button>
+      </div>
+      <label
+        ><span>闪光强度<output id="foil-value"></output></span
+        ><input id="foil" type="range" min="0" max="1.2" step=".01"
+      /></label>
+      <label
+        ><span>人物缩放<output id="scale-value"></output></span
+        ><input id="scale" type="range" min=".82" max="1.09" step=".01"
+      /></label>
+      <label
+        ><span>人物视差<output id="depth-value"></output></span
+        ><input id="depth" type="range" min="0" max=".8" step=".01"
+      /></label>
+      <label
+        ><span>背景视差<output id="bg-depth-value"></output></span
+        ><input id="bg-depth" type="range" min="-.65" max="0" step=".01"
+      /></label>
+    </dialog>
+    <div id="message" role="status"></div>
+    <dialog id="journal" aria-labelledby="journal-title">
+      <form id="note" autocomplete="off" method="dialog">
+        <div class="panelhead">
+          <strong id="journal-title">编辑滑雪记录</strong
+          ><button type="button" id="cancel">取消</button>
+        </div>
+        <p>当前为示例记录，修改后仅在本页保留。可保存卡背图片留作纪念。</p>
+        <label>滑雪日期<input id="day" type="date" /></label>
+        <label
+          >雪场<input id="resort" maxlength="16" placeholder="雪场名称"
+        /></label>
+        <label
+          >代表动作<input id="move" maxlength="16" placeholder="最想记住的动作"
+        /></label>
+        <label
+          >个人成就<input
+            id="moment"
+            maxlength="18"
+            placeholder="这次有什么突破？"
+        /></label>
+        <div class="foot">
+          <button type="button" id="clear">清空</button
+          ><button type="submit" id="apply">写到卡背</button>
+        </div>
+      </form>
+    </dialog>
+    <script>
+      document.getElementById("back").onclick = () => {
+        if (parent === window) location.href = "./";
+        else parent.postMessage("heygo-back", location.origin);
+      };
+    </script>
+    <script type="module" src="./app.v4.js?v=3"></script>
+  </body>
+</html>

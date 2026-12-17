@@ -116,7 +116,13 @@ void main(){vec4 art=texture2D(tBack,vec2(1.-vUv.x,vUv.y));vec2 p=vUv-.5;float f
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`;
-let journal = {};
+// Sample snow day for the interactive HeyGo prototype. Edits live in this page only.
+let journal = {
+  day: "2026-12-17",
+  resort: "云顶滑雪公园",
+  move: "连续换刃",
+  moment: "单日滑行 10 趟",
+};
 function backTexture(bg) {
   const c = document.createElement("canvas");
   c.width = 1024;
@@ -502,6 +508,26 @@ function setupGyro() {
   };
 }
 function setupJournal() {
+  window.addEventListener("message", (e) => {
+    if (e.source !== parent || e.origin !== location.origin) return;
+    if (e.data === "pause-card") {
+      stop();
+      $("journal").close();
+      $("settings").close();
+    }
+    if (e.data === "open-card") {
+      if (flipped) flip();
+      reset();
+      rotationY = rotationX = 0;
+      started = 0;
+      intro = !reduced;
+      wake();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !document.querySelector("dialog[open]"))
+      $("back").click();
+  });
   const panel = $("journal"),
     fields = ["day", "resort", "move", "moment"];
   $("edit").onclick = () => {

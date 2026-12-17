@@ -1,191 +1,148 @@
 <!doctype html>
 <html lang="zh-CN">
-  <meta charset="utf-8" />
-  <meta
-    name="viewport"
-    content="width=device-width,initial-scale=1,viewport-fit=cover"
-  />
-  <meta name="theme-color" content="#f5f9fd" />
-  <title>Jason · Alpine Collection 002 — Holo Card Studio</title>
-  <meta
-    name="description"
-    content="Jason 的单板滑雪闪卡。转动卡片看金色浪纹，翻面记录你的滑雪时刻。"
-  />
-  <meta property="og:title" content="Jason · Alpine Collection № 002" />
-  <meta
-    property="og:description"
-    content="拖动看金色浪纹，翻面记录你的滑雪时刻。"
-  />
-  <meta
-    property="og:image"
-    content="https://heygoedge.github.io/r943f7619f9/assets/preview.webp"
-  />
-  <link
-    rel="preload"
-    as="image"
-    href="./assets/preview.webp"
-    fetchpriority="high"
-  />
-  <link rel="stylesheet" href="./style.v4.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./node_modules/three/build/three.module.min.js",
-        "three/addons/": "./node_modules/three/examples/jsm/"
-      }
-    }
-  </script>
-  <link
-    rel="modulepreload"
-    href="./node_modules/three/build/three.module.min.js"
-  />
-  <link
-    rel="modulepreload"
-    href="./node_modules/three/build/three.core.min.js"
-  />
-  <link
-    rel="modulepreload"
-    href="./node_modules/three/examples/jsm/loaders/GLTFLoader.js"
-  />
-  <link rel="preload" as="image" href="./assets/subject.webp" />
-  <link rel="preload" as="image" href="./assets/background.webp" />
-  <link rel="preload" as="image" href="./assets/text.webp" />
-  <link rel="preload" as="image" href="./assets/lineart.webp" />
-
-  <body class="pending">
-    <div id="ridge"></div>
-    <header>
-      <div class="brand">
-        <svg viewBox="0 0 40 32" fill="currentColor" aria-hidden="true">
-          <path
-            d="M0 28 15.5 2 21 11l-3.3 5.5-2.2-3.8L6.4 28Zm10 0L25 3l15 25h-7L25 14.2 16.7 28Zm10.4 0 4.6-7.8 4.6 7.8Z"
-          /></svg
-        >HOLO CARD STUDIO
-      </div>
-      <div class="tools">
-        <button id="tune" aria-label="调节效果" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 7h8m5 0h5M3 17h3m5 0h10" />
-            <circle cx="13.5" cy="7" r="2.5" />
-            <circle cx="8.5" cy="17" r="2.5" /></svg
-          ><span>调节</span>
-        </button>
-        <button id="save">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
-          >保存卡片
-        </button>
-      </div>
-    </header>
-    <main aria-label="Jason 单板滑雪收藏卡">
-      <div class="series">ALPINE COLLECTION <i></i><b>№ 002</b></div>
-      <div
-        id="stage"
-        tabindex="0"
-        role="group"
-        aria-label="Jason 单板滑雪闪卡。方向键转动，F 翻面，R 回正。"
-      >
-        <div id="loading" role="status">
-          <img
-            alt="Jason 单板滑雪卡"
-            src="./assets/preview.webp"
-            fetchpriority="high"
-          /><span>正在载入闪光效果…</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>HeyGo · 雪日纪念卡</title>
+    <meta name="theme-color" content="#f1f5f9" />
+    <meta
+      name="description"
+      content="演示如何在 HeyGo 雪日报告中解锁纪念卡，在「我的」里翻看、编辑并保存闪卡。"
+    />
+    <meta
+      property="og:image"
+      content="https://heygoedge.github.io/r943f7619f9/assets/preview.webp"
+    />
+    <link rel="stylesheet" href="demo/base.css" />
+    <link rel="stylesheet" href="demo/demo.css" />
+    <link rel="preload" as="image" href="assets/preview.webp" />
+  </head>
+  <body>
+    <div class="showcase">
+      <aside>
+        <div class="word">
+          <img src="demo/login-logo.svg" alt="HeyGo" /><span>APP DEMO</span>
         </div>
-      </div>
-      <div class="hint" id="gesture">
-        <svg viewBox="0 0 24 24">
-          <path d="m5 8-4 4 4 4m14-8 4 4-4 4M1 12h22" /></svg
-        ><span id="hint">拖动看闪光，轻点翻面</span>
-      </div>
-      <button id="edit" hidden>
-        <svg viewBox="0 0 24 24">
-          <path d="M4 20l4-1L21 6l-3-3L5 16zm11-14 3 3M12 20h9" /></svg
-        ><span>记录这次滑雪</span>
-      </button>
-    </main>
-    <footer>
-      <nav aria-label="卡片操作">
-        <button id="flip">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M6 8V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v4M6 16v4a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4M4 10q-7 5 8 5 15 0 8-5m-8 2-3 3 3 3"
-            /></svg
-          ><span>翻面</span>
-        </button>
-        <button id="auto" aria-pressed="false">
-          <svg viewBox="0 0 24 24"><path id="play" d="M6 4v16l13-8Z" /></svg
-          ><span>自动</span>
-        </button>
-        <button id="gyro" aria-pressed="false" hidden>
-          <svg viewBox="0 0 24 24">
-            <rect
-              x="6.5"
-              y="3"
-              width="11"
-              height="18"
-              rx="2"
-              transform="rotate(22 12 12)"
-            />
-            <path d="M3 10V5h4m14 9v5h-4" /></svg
-          >感应
-        </button>
-        <button id="reset">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6" /></svg
-          >回正
-        </button>
-      </nav>
-    </footer>
-    <dialog id="settings" aria-label="调节效果">
-      <div class="panelhead">
-        <strong>调节效果</strong><button id="defaults">恢复默认</button
-        ><button id="close">完成</button>
-      </div>
-      <label
-        ><span>闪光强度<output id="foil-value"></output></span
-        ><input id="foil" type="range" min="0" max="1.2" step=".01"
-      /></label>
-      <label
-        ><span>人物缩放<output id="scale-value"></output></span
-        ><input id="scale" type="range" min=".82" max="1.09" step=".01"
-      /></label>
-      <label
-        ><span>人物视差<output id="depth-value"></output></span
-        ><input id="depth" type="range" min="0" max=".8" step=".01"
-      /></label>
-      <label
-        ><span>背景视差<output id="bg-depth-value"></output></span
-        ><input id="bg-depth" type="range" min="-.65" max="0" step=".01"
-      /></label>
-    </dialog>
-    <div id="message" role="status"></div>
-    <dialog id="journal" aria-labelledby="journal-title">
-      <form id="note" autocomplete="off" method="dialog">
-        <div class="panelhead">
-          <strong id="journal-title">记录这次滑雪</strong
-          ><button type="button" id="cancel">取消</button>
+        <h1>雪日纪念卡</h1>
+        <p>滑完第 10 趟，解锁今天的雪卡。<br />翻到背面，记下这一天。</p>
+        <div class="steps">
+          <button data-to="report">
+            <em>01</em>雪日报告<span>解锁雪卡</span>
+          </button>
+          <button data-to="profile">
+            <em>02</em>我的<span>查看收藏</span>
+          </button>
+          <button data-to="card">
+            <em>03</em>雪卡详情<span>翻面与保存</span>
+          </button>
         </div>
-        <p>内容只保留到页面刷新。想留作纪念，可以保存卡背图片。</p>
-        <label>滑雪日期<input id="day" type="date" /></label>
-        <label
-          >雪场<input id="resort" maxlength="16" placeholder="雪场名称"
-        /></label>
-        <label
-          >代表动作<input id="move" maxlength="16" placeholder="最想记住的动作"
-        /></label>
-        <label
-          >个人成就<input
-            id="moment"
-            maxlength="18"
-            placeholder="这次有什么突破？"
-        /></label>
-        <div class="foot">
-          <button type="button" id="clear">清空</button
-          ><button type="submit" id="apply">写到卡背</button>
-        </div>
-      </form>
-    </dialog>
-    <script type="module" src="./app.v4.js?v=2"></script>
+        <div class="demo-note">示例数据 · 本次演示不会写入账户</div>
+      </aside>
+      <div class="phone">
+        <main id="device" data-screen-label="我的">
+          <div class="status" aria-hidden="true">
+            <span
+              >9:41<svg viewBox="0 0 18 18" width="15" height="15">
+                <path
+                  fill="currentColor"
+                  d="M2 7 15 1q2-.8 1.2 1.6L10.6 16q-1 1.7-1.5-.3L8 10 2.3 9q-2.3-.3-.3-2Z"
+                ></path></svg></span
+            ><span
+              ><svg width="19" height="12" viewBox="0 0 19 12">
+                <rect
+                  x="0"
+                  y="7.5"
+                  width="3.2"
+                  height="4.5"
+                  rx="0.7"
+                  fill="currentColor"
+                />
+                <rect
+                  x="4.8"
+                  y="5"
+                  width="3.2"
+                  height="7"
+                  rx="0.7"
+                  fill="currentColor"
+                />
+                <rect
+                  x="9.6"
+                  y="2.5"
+                  width="3.2"
+                  height="9.5"
+                  rx="0.7"
+                  fill="currentColor"
+                />
+                <rect
+                  x="14.4"
+                  y="0"
+                  width="3.2"
+                  height="12"
+                  rx="0.7"
+                  fill="currentColor"
+                /></svg
+              ><svg width="17" height="12" viewBox="0 0 17 12">
+                <path
+                  d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z"
+                  fill="currentColor"
+                />
+                <circle cx="8.5" cy="10.5" r="1.5" fill="currentColor" /></svg
+              ><svg width="27" height="13" viewBox="0 0 27 13">
+                <rect
+                  x="0.5"
+                  y="0.5"
+                  width="23"
+                  height="12"
+                  rx="3.5"
+                  stroke="currentColor"
+                  stroke-opacity="0.35"
+                  fill="none"
+                />
+                <rect
+                  x="2"
+                  y="2"
+                  width="20"
+                  height="9"
+                  rx="2"
+                  fill="currentColor"
+                />
+                <path
+                  d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z"
+                  fill="currentColor"
+                  fill-opacity="0.4"
+                /></svg
+            ></span>
+          </div>
+          <div id="screen" class="index"></div>
+          <nav class="tabbar" aria-label="主导航">
+            <button data-to="home">
+              <img src="demo/tab-home.svg" alt="" />首页
+            </button>
+            <button data-to="go" aria-label="Go">
+              <img src="demo/tab-go.svg" alt="" />
+            </button>
+            <button data-to="profile">
+              <img src="demo/tab-profile.svg" alt="" />我的
+            </button>
+          </nav>
+          <div id="overlay"></div>
+          <section id="detail" hidden>
+            <iframe
+              title="雪日纪念卡"
+              allow="accelerometer; gyroscope"
+            ></iframe>
+          </section>
+          <div class="homebar"></div>
+        </main>
+      </div>
+    </div>
+    <script src="demo/demo.js"></script>
   </body>
 </html>
